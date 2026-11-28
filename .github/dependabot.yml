@@ -1,7 +1,7 @@
 version: 2
 
 updates:
-    # Root workspace + backend packages (npm)
+    # Root workspace: backend and frontend share one lockfile, so one entry
     - package-ecosystem: npm
       directory: /
       schedule:
@@ -22,21 +22,6 @@ updates:
                   - typeorm
                   - pg
                   - '@types/pg'
-      ignore:
-          # Major version bumps require manual review
-          - dependency-name: '*'
-            update-types: ['version-update:semver-major']
-
-    # Frontend workspace (npm)
-    - package-ecosystem: npm
-      directory: /frontend-application/cinema-app
-      schedule:
-          interval: weekly
-          day: monday
-          time: '08:00'
-          timezone: Asia/Jerusalem
-      open-pull-requests-limit: 10
-      groups:
           react:
               patterns:
                   - react
@@ -48,7 +33,9 @@ updates:
                   - vite
                   - '@vitejs/*'
                   - vitest
+                  - '@vitest/*'
       ignore:
+          # Major version bumps require manual review
           - dependency-name: '*'
             update-types: ['version-update:semver-major']
 
